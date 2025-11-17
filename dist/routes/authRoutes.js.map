@@ -1,0 +1,13 @@
+{
+  "version": 3,
+  "file": "authRoutes.js",
+  "sourceRoot": "",
+  "sources": [
+    "../../src/routes/authRoutes.ts"
+  ],
+  "names": [],
+  "mappings": "AAAA,2BAA2B;AAE3B,OAAO,EAAE,MAAM,EAAE,MAAM,SAAS,CAAC;AACjC,OAAO,EAAE,QAAQ,EAAE,KAAK,EAAE,YAAY,EAAE,MAAM,EAAE,MAAM,kCAAkC,CAAC;AAEzF,MAAM,MAAM,GAAG,MAAM,EAAE,CAAC;AAExB,+CAA+C;AAC/C,MAAM,CAAC,IAAI,CAAC,WAAW,EAAE,QAAQ,CAAC,CAAC;AACnC,MAAM,CAAC,IAAI,CAAC,QAAQ,EAAE,KAAK,CAAC,CAAC;AAC7B,MAAM,CAAC,IAAI,CAAC,UAAU,EAAE,YAAY,CAAC,CAAC;AACtC,MAAM,CAAC,IAAI,CAAC,SAAS,EAAE,MAAM,CAAC,CAAC;AAE/B,eAAe,MAAM,CAAC",
+  "sourcesContent": [
+    "// src/routes/authRoutes.ts\n\nimport { Router } from 'express';\nimport { register, login, refreshToken, logout } from '../controllers/authController.js';\n\nconst router = Router();\n\n// Endpoints for User Security (Authentication)\nrouter.post('/register', register);\nrouter.post('/login', login);\nrouter.post('/refresh', refreshToken);\nrouter.post('/logout', logout);\n\nexport default router;"
+  ]
+}

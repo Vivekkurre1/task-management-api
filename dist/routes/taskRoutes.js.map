@@ -1,0 +1,13 @@
+{
+  "version": 3,
+  "file": "taskRoutes.js",
+  "sourceRoot": "",
+  "sources": [
+    "../../src/routes/taskRoutes.ts"
+  ],
+  "names": [],
+  "mappings": "AAAA,2BAA2B;AAE3B,OAAO,EAAE,MAAM,EAAE,MAAM,SAAS,CAAC;AACjC,OAAO,EAAE,OAAO,EAAE,MAAM,uBAAuB,CAAC;AAChD,OAAO,EACH,QAAQ,EACR,UAAU,EACV,WAAW,EACX,UAAU,EACV,UAAU,EACV,UAAU,EACb,MAAM,kCAAkC,CAAC;AAE1C,MAAM,MAAM,GAAG,MAAM,EAAE,CAAC;AAExB,yDAAyD;AACzD,MAAM,CAAC,GAAG,CAAC,OAAO,CAAC,CAAC,CAAC,sEAAsE;AAE3F,yBAAyB;AACzB,MAAM,CAAC,KAAK,CAAC,GAAG,CAAC;KACZ,GAAG,CAAC,QAAQ,CAAC,CAAI,+DAA+D;KAChF,IAAI,CAAC,UAAU,CAAC,CAAC,CAAC,iCAAiC;AAExD,yBAAyB;AACzB,MAAM,CAAC,KAAK,CAAC,MAAM,CAAC;KACf,GAAG,CAAC,WAAW,CAAC,CAAG,oCAAoC;KACvD,KAAK,CAAC,UAAU,CAAC,CAAE,kCAAkC;KACrD,MAAM,CAAC,UAAU,CAAC,CAAC,CAAC,mCAAmC;AAE5D,2BAA2B;AAC3B,MAAM,CAAC,KAAK,CAAC,aAAa,EAAE,UAAU,CAAC,CAAC,CAAC,0BAA0B;AAEnE,eAAe,MAAM,CAAC",
+  "sourcesContent": [
+    "// src/routes/taskRoutes.ts\n\nimport { Router } from 'express';\nimport { protect } from '../middleware/auth.js';\nimport { \n    getTasks, \n    createTask, \n    getTaskById, \n    updateTask, \n    deleteTask, \n    toggleTask \n} from '../controllers/taskController.js';\n\nconst router = Router();\n\n// सभी task routes को protected middleware से secure करें\nrouter.use(protect); // इस लाइन के बाद के सभी routes को valid access token की आवश्यकता होगी\n\n// Task List and Creation\nrouter.route('/')\n    .get(getTasks)    // GET /tasks: List tasks with pagination, filtering, searching\n    .post(createTask); // POST /tasks: Create a new task\n\n// Single Task Operations\nrouter.route('/:id')\n    .get(getTaskById)   // GET /tasks/:id: Get a single task\n    .patch(updateTask)  // PATCH /tasks/:id: Update a task\n    .delete(deleteTask); // DELETE /tasks/:id: Delete a task\n\n// Specific Toggle Endpoint\nrouter.patch('/:id/toggle', toggleTask); // PATCH /tasks/:id/toggle\n\nexport default router;"
+  ]
+}

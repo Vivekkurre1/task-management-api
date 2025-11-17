@@ -1,0 +1,13 @@
+{
+  "version": 3,
+  "file": "index.js",
+  "sourceRoot": "",
+  "sources": [
+    "../src/index.ts"
+  ],
+  "names": [],
+  "mappings": "AAAA,gBAAgB;AAEhB,OAAO,KAAK,MAAM,MAAM,QAAQ,CAAC;AACjC,OAAO,OAAO,MAAM,SAAS,CAAC;AAE9B,OAAO,UAAU,MAAM,wBAAwB,CAAC;AAChD,OAAO,UAAU,MAAM,wBAAwB,CAAC;AAEhD,+CAA+C;AAC/C,MAAM,CAAC,MAAM,EAAE,CAAC;AAEhB,MAAM,GAAG,GAAG,OAAO,EAAE,CAAC;AACtB,MAAM,IAAI,GAAG,OAAO,CAAC,GAAG,CAAC,IAAI,IAAI,IAAI,CAAC;AAEtC,aAAa;AACb,2CAA2C;AAC3C,GAAG,CAAC,GAAG,CAAC,OAAO,CAAC,IAAI,EAAE,CAAC,CAAC;AAExB,aAAa;AACb,GAAG,CAAC,GAAG,CAAC,GAAG,EAAE,CAAC,GAAY,EAAE,GAAa,EAAE,EAAE;IACzC,GAAG,CAAC,MAAM,CAAC,GAAG,CAAC,CAAC,IAAI,CAAC;QACjB,OAAO,EAAE,iCAAiC;QAC1C,OAAO,EAAE,KAAK;KACjB,CAAC,CAAC;AACP,CAAC,CAAC,CAAC;AAEH,SAAS;AACT,2DAA2D;AAC3D,GAAG,CAAC,GAAG,CAAC,OAAO,EAAE,UAAU,CAAC,CAAC;AAC7B,8DAA8D;AAC9D,GAAG,CAAC,GAAG,CAAC,QAAQ,EAAE,UAAU,CAAC,CAAC;AAE9B,0CAA0C;AAC1C,GAAG,CAAC,GAAG,CAAC,CAAC,GAAU,EAAE,GAAY,EAAE,GAAa,EAAE,IAAkB,EAAE,EAAE;IACpE,OAAO,CAAC,KAAK,CAAC,GAAG,CAAC,KAAK,CAAC,CAAC,CAAC,wCAAwC;IAClE,4BAA4B;IAC5B,GAAG,CAAC,MAAM,CAAC,GAAG,CAAC,CAAC,IAAI,CAAC;QACjB,KAAK,EAAE,qCAAqC;QAC5C,OAAO,EAAE,GAAG,CAAC,OAAO;KACvB,CAAC,CAAC;AACP,CAAC,CAAC,CAAC;AAEH,eAAe;AACf,GAAG,CAAC,MAAM,CAAC,IAAI,EAAE,GAAG,EAAE;IAClB,OAAO,CAAC,GAAG,CAAC,4CAA4C,IAAI,EAAE,CAAC,CAAC;AACpE,CAAC,CAAC,CAAC",
+  "sourcesContent": [
+    "// src/server.ts\n\nimport * as dotenv from 'dotenv';\nimport express from 'express';\nimport type { Request, Response, NextFunction } from 'express';\nimport authRoutes from './routes/authRoutes.js';\nimport taskRoutes from './routes/taskRoutes.js';\n\n// .env फ़ाइल से environment variables लोड करें\ndotenv.config();\n\nconst app = express();\nconst PORT = process.env.PORT || 3000;\n\n// Middleware\n// JSON request bodies को पार्स करने के लिए\napp.use(express.json()); \n\n// Root Route\napp.get('/', (req: Request, res: Response) => {\n    res.status(200).json({ \n        message: 'Task Management API is running!',\n        version: '1.0',\n    });\n});\n\n// Routes\n// Authentication routes: /auth/register, /auth/login, etc.\napp.use('/auth', authRoutes); \n// Task routes: /tasks, /tasks/:id, etc. (These are protected)\napp.use('/tasks', taskRoutes); \n\n// Global Error Handler (अंतिम middleware)\napp.use((err: Error, req: Request, res: Response, next: NextFunction) => {\n    console.error(err.stack); // सर्वर लॉग में error stack प्रिंट करें\n    // 500 Internal Server Error\n    res.status(500).json({ \n        error: 'Something went wrong on the server.',\n        message: err.message \n    });\n});\n\n// Server Start\napp.listen(PORT, () => {\n    console.log(`🚀 Server is running on http://localhost:${PORT}`);\n});"
+  ]
+}
